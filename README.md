@@ -1,54 +1,84 @@
-# Jokenpo
+# ✊ Jokenpo CLI
 
-Um jogo de console em C# que implementa a versão estendida do Pedra, Papel, Tesoura com Lagarto e Spock.
+Um jogo de console em C# que implementa a versão expandida do Pedra, Papel, Tesoura — incluindo Lagarto e Spock, popularizada pela série *The Big Bang Theory*.
 
-## Estrutura do projeto
+![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-12-239120?logo=csharp&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
-- `Program.cs` - ponto de entrada do aplicativo.
-- `Jogo.cs` - lógica principal do jogo, incluindo menu, rodadas, cálculo de resultado, placar e repetição.
-- `Model.cs` - tipos compartilhados do jogo (`Jogada`, `ResultadoDoJogo`, `ResultadoDeJogo`).
-- `Jokenpo.csproj` - arquivo de projeto .NET.
+## 🎮 Demonstração
 
-## Como funciona
+```
+======================================
+ PEDRA • PAPEL • TESOURA • LAGARTO • SPOCK
+======================================
 
-1. O usuário escolhe uma jogada digitando um número entre 1 e 5.
-2. O computador sorteia uma jogada aleatória.
-3. O resultado é calculado com base nas regras do jogo.
-4. O placar é atualizado e exibido.
-5. O usuário pode jogar novamente ou encerrar o jogo.
+  1 - Pedra
+  2 - Papel
+  3 - Tesoura
+  4 - Lagarto
+  5 - Spock
 
-## Regras do jogo
+Escolha sua jogada: 3
 
-- Pedra vence Tesoura e Lagarto.
-- Papel vence Pedra e Spock.
-- Tesoura vence Papel e Lagarto.
-- Lagarto vence Papel e Spock.
-- Spock vence Tesoura e Pedra.
+Você escolheu: Tesoura
+Computador escolheu: Papel
 
-## Como executar
+🎉 Você venceu! Tesoura corta Papel.
+Placar: Você 1 x 0 Computador | Empates: 0
+```
+
+## 📜 Regras
+
+Cada jogada vence outras duas:
+
+| Jogada   | Vence contra         |
+|----------|----------------------|
+| Pedra    | Tesoura, Lagarto     |
+| Papel    | Pedra, Spock         |
+| Tesoura  | Papel, Lagarto       |
+| Lagarto  | Papel, Spock         |
+| Spock    | Tesoura, Pedra       |
+
+## 🚀 Como executar
 
 ### Pré-requisitos
 
-- .NET 8 SDK instalado
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 
-### Passo a passo
+### Executando
 
-1. Abra o terminal.
-2. Navegue até a pasta do projeto (use o caminho onde você salvou o repositório):
-   ```bash
-   cd /caminho/para/Jokenpo
-   ```
-3. Compile o projeto:
-   ```bash
-   dotnet build
-   ```
-4. Execute o jogo:
-   ```bash
-   dotnet run
-   ```
+```bash
+git clone https://github.com/pemenegatti/jokenpo-cli.git
+cd jokenpo-cli
+dotnet run
+```
 
-### Observações
+## 📁 Estrutura do projeto
 
-- Digite apenas números entre 1 e 5 quando solicitado.
-- Para jogar novamente, responda `s` ou `sim`.
-- Qualquer outra resposta encerra o jogo e exibe o placar final.
+```
+Jokenpo/
+├── Program.cs        # Ponto de entrada
+├── Jogo.cs           # Lógica do jogo (menu, rodadas, placar)
+├── Model.cs          # Tipos do domínio (Jogada, ResultadoDoJogo)
+├── Jokenpo.csproj    # Configuração do projeto .NET
+└── README.md
+```
+
+## 🛠️ Tecnologias
+
+- **C# 12** com features modernas (records, file-scoped namespaces, pattern matching)
+- **.NET 8** — última versão LTS
+- Sem dependências externas
+
+## 💡 Funcionalidades
+
+- Versão expandida com 5 jogadas (Pedra, Papel, Tesoura, Lagarto, Spock)
+- Placar acumulado entre rodadas
+- Resultado final com resumo ao encerrar
+- Validação de entrada do usuário
+- Interface limpa com `Console.Clear()` entre rodadas
+
+## 📝 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
